@@ -1,0 +1,53 @@
+server:
+  port: 0
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: cloudsec-monitor-backend-test
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://127.0.0.1:5432/cloudsec_test}
+    username: ${DB_USER:cloudsec}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    placeholders:
+      analyticsDbPassword: ${ANALYTICS_DB_PASSWORD}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:test_only_placeholder_jwt_secret_key_for_ci_do_not_use_in_prod_000000}
+    access-token-expiration-minutes: 15
+    refresh-token-expiration-days: 7
+  mfa:
+    encryption-key: ${MFA_ENCRYPTION_KEY:test_only_placeholder_mfa_aes256_key_for_ci_do_not_use_in_prod}
+  sim:
+    api-key: ${SIM_API_KEY:test_only_placeholder_sim_key}
+    admin-email: admin@cloudsec.local
+    admin-password: ${SIM_ADMIN_PASSWORD:TestOnlyAdminPass!99}
+  agent:
+    api-key: ${AGENT_API_KEY:test_only_placeholder_agent_key}
+  security:
+    trust-forwarded-for: ${SECURITY_TRUST_FORWARDED_FOR:false}
+  seed:
+    dev-password: ${DEV_SEED_PASSWORD:TestOnlyAdminPass!99}
+  analytics:
+    url: ${ANALYTICS_URL:http://127.0.0.1:8000}
+    api-key: ${ANALYTICS_API_KEY:test_only_placeholder_analytics_key}
+    timeout-ms: 2000
+    cache-ttl-seconds: 60
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
